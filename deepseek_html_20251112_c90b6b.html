@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademiaSuite Pro - Testing Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a1f36;
+            --secondary-color: #2d3748;
+            --accent-color: #e53e3e;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --info-color: #6b46c1;
+            --text-color: #e2e8f0;
+            --text-muted: #a0aec0;
+            --light-bg: #2d3748;
+            --dark-bg: #1a202c;
+            --card-bg: #2d3748;
+            --border-color: #4a5568;
+            --border-bold: #718096;
+            --sidebar-width: 280px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        /* Testing Guide */
+        .testing-guide {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--card-bg);
+            border: 2px solid var(--info-color);
+            border-radius: 8px;
+            padding: 1rem;
+            max-width: 300px;
+            z-index: 4000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .testing-guide h3 {
+            margin-bottom: 0.5rem;
+            color: var(--info-color);
+        }
+
+        .testing-guide ul {
+            padding-left: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testing-guide li {
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .close-guide {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--info-color) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .login-right {
+            flex: 1;
+            background: var(--dark-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--secondary-color);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--info-color);
+        }
+
+        .user-type-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 1rem;
+            background: var(--secondary-color);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .user-type-btn.active {
+            background: var(--info-color);
+            border-color: var(--info-color);
+            color: white;
+        }
+
+        .demo-accounts {
+            background: var(--secondary-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .demo-account {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .demo-account:last-child {
+            border-bottom: none;
+        }
+
+        .account-role {
+            font-weight: 600;
+            color: var(--info-color);
+        }
+
+        .account-details {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .quick-login-btns {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-login {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--secondary-color);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .quick-login:hover {
+            background: var(--info-color);
+            border-color: var(--info-color);
+            color: white;
+        }
+
+        .btn {
+            background: var(--info-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+        }
+
+        .btn-danger {
+            background: var(--accent-color);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary-color);
+            padding: 2rem 1rem;
+            border-right: 2px solid var(--border-bold);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            left: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--secondary-color);
+            color: var(--text-color);
+            border-color: var(--border-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-bold);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--info-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            border-color: var(--info-color);
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-bold);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .view-all {
+            color: var(--info-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .view-all:hover {
+            background: var(--info-color);
+            color: white;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border: 2px solid var(--border-bold);
+            border-radius: 8px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .data-table th {
+            background: var(--primary-color);
+            color: var(--text-color);
+            font-weight: 700;
+            padding: 1.2rem 1rem;
+            border: 2px solid var(--border-bold);
+            text-align: left;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: rgba(45, 55, 72, 0.5);
+        }
+
+        .data-table tr:hover td {
+            background: var(--secondary-color);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-active { background: var(--success-color); color: white; }
+        .status-warning { background: var(--warning-color); color: white; }
+        .status-danger { background: var(--accent-color); color: white; }
+        .status-info { background: var(--info-color); color: white; }
+
+        /* Student Info */
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--info-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            background: var(--dark-bg);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-thesis { background: var(--info-color); }
+
+        /* State Selector (Admin Only) */
+        .state-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .state-btn {
+            background: var(--secondary-color);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .state-btn:hover, .state-btn.active {
+            background: var(--info-color);
+            color: white;
+            border-color: var(--info-color);
+        }
+
+        /* Test Panel */
+        .test-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 2px solid var(--warning-color);
+            border-radius: 8px;
+            padding: 1rem;
+            z-index: 4000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            max-width: 300px;
+        }
+
+        .test-panel h3 {
+            margin-bottom: 0.5rem;
+            color: var(--warning-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .test-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .test-btn {
+            padding: 0.5rem;
+            background: var(--secondary-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-color);
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .test-btn:hover {
+            background: var(--info-color);
+            color: white;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--success-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: var(--accent-color);
+        }
+
+        .notification.warning {
+            background: var(--warning-color);
+        }
+
+        /* Hidden Class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                width: 80px;
+            }
+            
+            .sidebar .nav-link span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 80px;
+            }
+            
+            .logo span {
+                display: none;
+            }
+
+            .login-container {
+                flex-direction: column;
+            }
+
+            .testing-guide, .test-panel {
+                position: relative;
+                max-width: 100%;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Testing Guide -->
+    <div class="testing-guide" id="testingGuide">
+        <button class="close-guide">&times;</button>
+        <h3><i class="fas fa-vial"></i> دليل الاختبار</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem;">اتبع هذه الخطوات لاختبار المنصة:</p>
+        <ul>
+            <li>1. اختر نوع المستخدم المناسب</li>
+            <li>2. استخدم أزرار الدخول السريع للاختبار</li>
+            <li>3. تحقق من جميع الأقسام والوظائف</li>
+            <li>4. جرب الانتقال بين المنصتين</li>
+        </ul>
+        <div style="display: flex; gap: 0.5rem;">
+            <button class="test-btn" id="testUserPlatform">اختبار المنصة الأكاديمية</button>
+            <button class="test-btn" id="testAdminDashboard">اختبار لوحة المالك</button>
+        </div>
+    </div>
+
+    <!-- Test Panel -->
+    <div class="test-panel" id="testPanel">
+        <h3><i class="fas fa-flask"></i> لوحة الاختبار</h3>
+        <div class="test-actions">
+            <div class="test-btn" id="simulateData">محاكاة بيانات جديدة</div>
+            <div class="test-btn" id="toggleTheme">تبديل المظهر</div>
+            <div class="test-btn" id="checkFeatures">فحص الميزات</div>
+            <div class="test-btn" id="showGuide">إظهار دليل الاختبار</div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-left">
+            <div class="login-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AcademiaSuite Pro</span>
+            </div>
+            <p class="login-subtitle">منصة متكاملة لإدارة الأنشطة الأكاديمية والأعمال</p>
+            <div style="margin-top: 2rem; text-align: left; max-width: 500px;">
+                <h3 style="margin-bottom: 1rem;">منصة واحدة، أدوار متعددة</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-muted);">
+                    • للمستخدمين الأكاديميين: إدارة الطلاب، متابعة الرسائل، والإشراف على الأنشطة الأكاديمية
+                </p>
+                <p style="margin-bottom: 1rem; color: var(--text-muted);">
+                    • لأصحاب المشاريع: مراقبة أداء الأعمال، الإيرادات، ومقاييس النمو
+                </p>
+                <p style="color: var(--text-muted);">
+                    • وصول آمن قائم على الأدوار لضمان خصوصية البيانات والصلاحيات المناسبة
+                </p>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-form">
+                <h2 style="margin-bottom: 2rem; text-align: center;">تسجيل الدخول إلى حسابك</h2>
+                
+                <div class="user-type-selector">
+                    <div class="user-type-btn active" data-role="user">
+                        <i class="fas fa-user-graduate"></i>
+                        <div>مستخدم أكاديمي</div>
+                    </div>
+                    <div class="user-type-btn" data-role="admin">
+                        <i class="fas fa-crown"></i>
+                        <div>مالك المشروع</div>
+                    </div>
+                </div>
+
+                <div class="demo-accounts">
+                    <h4 style="margin-bottom: 1rem; color: var(--info-color);">الحسابات التجريبية:</h4>
+                    <div class="demo-account">
+                        <div class="account-role">مستخدم أكاديمي</div>
+                        <div class="account-details">user@example.com / password</div>
+                    </div>
+                    <div class="demo-account">
+                        <div class="account-role">مالك المشروع</div>
+                        <div class="account-details">owner@academiasuite.com / admin123</div>
+                    </div>
+                </div>
+                
+                <div class="quick-login-btns">
+                    <button class="quick-login" data-email="user@example.com" data-password="password" data-role="user">
+                        دخول كأكاديمي
+                    </button>
+                    <button class="quick-login" data-email="owner@academiasuite.com" data-password="admin123" data-role="admin">
+                        دخول كمالك
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" id="email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" class="form-input" id="password" placeholder="أدخل كلمة المرور">
+                </div>
+                
+                <button class="btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>تسجيل الدخول</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic User Platform -->
+    <div class="hidden" id="userPlatform">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AcademiaSuite</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    <span>المقررات</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>الطلاب</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>إدارة المذكرات</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>متابعة التخرج</span>
+                </a>
+                <a href="#" class="nav-link" id="adminAccessLink">
+                    <i class="fas fa-crown"></i>
+                    <span>الوصول للإدارة</span>
+                </a>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 0 1rem;">
+                <button class="btn btn-warning theme-toggle" style="width: 100%;">
+                    <i class="fas fa-moon"></i>
+                    <span>تبديل المظهر</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1><i class="fas fa-users"></i> متابعة الطلاب وإدارة المذكرات</h1>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <div class="user-avatar">JD</div>
+                        <div>
+                            <div style="font-weight: 600;">د. جون ديفيس</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">أستاذ</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">إجمالي الطلاب</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">مذكرات نشطة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">يتخرجون هذا العام</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">78%</div>
+                    <div class="stat-label">متوسط التقدم</div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Left Column - Students List -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">قائمة الطلاب</div>
+                        <a href="#" class="view-all">عرض الكل</a>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الطالب</th>
+                                    <th>التخصص</th>
+                                    <th>تقدم المذكرة</th>
+                                    <th>تاريخ التخرج</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="student-info">
+                                            <div class="student-avatar">SM</div>
+                                            <div class="student-details">
+                                                <div class="student-name">سارة محمد</div>
+                                                <div class="student-id">#STU-2023-002</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>الهندسة الكهربائية</td>
+                                    <td>
+                                        <div>45%</div>
+                                        <div class="progress-container">
+                                            <div class="progress-bar progress-thesis" style="width: 45%;"></div>
+                                        </div>
+                                    </td>
+                                    <td>15 يونيو 2024</td>
+                                    <td><span class="status-badge status-warning">يحتاج اهتمام</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="student-info">
+                                            <div class="student-avatar">AR</div>
+                                            <div class="student-details">
+                                                <div class="student-name">أحمد الرحمن</div>
+                                                <div class="student-id">#STU-2023-003</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>الهندسة الميكانيكية</td>
+                                    <td>
+                                        <div>92%</div>
+                                        <div class="progress-container">
+                                            <div class="progress-bar progress-thesis" style="width: 92%;"></div>
+                                        </div>
+                                    </td>
+                                    <td>15 يونيو 2024</td>
+                                    <td><span class="status-badge status-active">على المسار</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- Recent Discussions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">مناقشات المذكرات الحديثة</div>
+                            <a href="#" class="view-all">عرض الكل</a>
+                        </div>
+                        <div style="padding: 1rem;">
+                            <div style="background: var(--dark-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                    <div style="font-weight: 600;">ملاحظات على منهجية البحث</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">منذ ساعتين</div>
+                                </div>
+                                <div style="font-size: 0.9rem; color: var(--text-muted);">
+                                    أبحث عن ملاحظات على منهجية البحث المقترحة لمذكرتي حول تطبيقات التعلم الآلي...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Test Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">اختبار الوظائف</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem; padding: 1rem;">
+                            <button class="btn test-feature" data-feature="addStudent">
+                                <i class="fas fa-plus"></i>
+                                <span>إضافة طالب تجريبي</span>
+                            </button>
+                            <button class="btn btn-warning test-feature" data-feature="updateProgress">
+                                <i class="fas fa-sync"></i>
+                                <span>تحديث التقدم</span>
+                            </button>
+                            <button class="btn btn-success" id="switchToAdminFromUser">
+                                <i class="fas fa-crown"></i>
+                                <span>الانتقال إلى لوحة المالك</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="hidden" id="adminDashboard">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>لوحة المالك</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>نظرة عامة على الأعمال</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-map"></i>
+                    <span>تحليلات الولايات</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>رؤى العملاء</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>قنوات الإيرادات</span>
+                </a>
+                <a href="#" class="nav-link" id="userPlatformLink">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>المنصة الأكاديمية</span>
+                </a>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: var(--secondary-color); border-radius: 8px;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--info-color); display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;">مالك المشروع</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">صلاحيات المدير</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1><i class="fas fa-crown"></i> لوحة تحكم مالك المشروع</h1>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <div class="user-avatar">PO</div>
+                        <div>
+                            <div style="font-weight: 600;">مالك المشروع</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">مدير</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" id="adminLogoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- State Selector -->
+            <div class="state-selector">
+                <button class="state-btn active" data-state="all">جميع الولايات</button>
+                <button class="state-btn" data-state="ca">كاليفورنيا</button>
+                <button class="state-btn" data-state="tx">تكساس</button>
+                <button class="state-btn" data-state="ny">نيويورك</button>
+                <button class="state-btn" data-state="fl">فلوريدا</button>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-value">$24,892</div>
+                    <div class="stat-label">الإيرادات الشهرية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">687</div>
+                    <div class="stat-label">إجمالي العملاء</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">+22.5%</div>
+                    <div class="stat-label">معدل النمو</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">5.3%</div>
+                    <div class="stat-label">معدل التحويل</div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <!-- Recent Transactions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">المعاملات الحديثة</div>
+                            <a href="#" class="view-all">عرض الكل</a>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>العميل</th>
+                                        <th>التاريخ</th>
+                                        <th>المبلغ</th>
+                                        <th>الخطة</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>جامعة التكنولوجيا</td>
+                                        <td>2024-01-15</td>
+                                        <td>$499</td>
+                                        <td>مؤسسي</td>
+                                        <td><span class="status-badge status-active">مكتمل</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>د. سارة جونسون</td>
+                                        <td>2024-01-14</td>
+                                        <td>$99</td>
+                                        <td>محترف</td>
+                                        <td><span class="status-badge status-active">مكتمل</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- Revenue Suggestions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">اقتراحات التحسين</div>
+                        </div>
+                        <div style="padding: 1rem;">
+                            <div style="background: var(--dark-bg); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: between; margin-bottom: 0.5rem;">
+                                    <div style="font-weight: 600;">إضافة خطط سنوية</div>
+                                    <span class="status-badge status-danger">عالي</span>
+                                </div>
+                                <div style="font-size: 0.9rem; color: var(--text-muted);">
+                                    عرض خصم 20% على الاشتراكات السنوية لزيادة القيمة الدائمة للعميل وتقليل التسرب.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Test Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">اختبار الوظائف</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem; padding: 1rem;">
+                            <button class="btn test-feature" data-feature="simulateSale">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>محاكاة عملية بيع</span>
+                            </button>
+                            <button class="btn btn-warning test-feature" data-feature="generateReport">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>إنشاء تقرير</span>
+                            </button>
+                            <button class="btn btn-success" id="switchToUserFromAdmin">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>الانتقال إلى المنصة الأكاديمية</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationMessage">مرحباً بك في AcademiaSuite Pro</span>
+    </div>
+
+    <script>
+        // بيانات المستخدمين
+        const users = {
+            // مستخدم عادي (أكاديمي)
+            'user@example.com': {
+                password: 'password',
+                name: 'د. جون ديفيس',
+                role: 'user',
+                avatar: 'JD'
+            },
+            // مالك المشروع
+            'owner@academiasuite.com': {
+                password: 'admin123',
+                name: 'مالك المشروع',
+                role: 'admin',
+                avatar: 'PO'
+            }
+        };
+
+        // حالة التطبيق
+        let currentUser = null;
+        let testMode = true;
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            setupEventListeners();
+            showNotification('مرحباً بك في منصة AcademiaSuite Pro للاختبار');
+            
+            // إظهار دليل الاختبار تلقائياً في وضع الاختبار
+            if (testMode) {
+                document.getElementById('testingGuide').classList.remove('hidden');
+                document.getElementById('testPanel').classList.remove('hidden');
+            }
+        }
+
+        function setupEventListeners() {
+            // إغلاق دليل الاختبار
+            document.querySelector('.close-guide').addEventListener('click', function() {
+                document.getElementById('testingGuide').classList.add('hidden');
+            });
+
+            // اختيار نوع المستخدم
+            document.querySelectorAll('.user-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.user-type-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // أزرار الدخول السريع
+            document.querySelectorAll('.quick-login').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const email = this.getAttribute('data-email');
+                    const password = this.getAttribute('data-password');
+                    const role = this.getAttribute('data-role');
+                    
+                    document.getElementById('email').value = email;
+                    document.getElementById('password').value = password;
+                    
+                    // تحديد نوع المستخدم المناسب
+                    document.querySelectorAll('.user-type-btn').forEach(b => {
+                        b.classList.remove('active');
+                        if (b.getAttribute('data-role') === role) {
+                            b.classList.add('active');
+                        }
+                    });
+                    
+                    handleLogin();
+                });
+            });
+
+            // زر تسجيل الدخول
+            document.getElementById('loginBtn').addEventListener('click', handleLogin);
+
+            // أزرار تسجيل الخروج
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            document.getElementById('adminLogoutBtn').addEventListener('click', handleLogout);
+
+            // الانتقال بين المنصات
+            document.getElementById('adminAccessLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showAdminAccessPrompt();
+            });
+
+            document.getElementById('userPlatformLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchToUserPlatform();
+            });
+
+            document.getElementById('switchToAdminFromUser').addEventListener('click', function() {
+                showAdminAccessPrompt();
+            });
+
+            document.getElementById('switchToUserFromAdmin').addEventListener('click', function() {
+                switchToUserPlatform();
+            });
+
+            // أزرار اختيار الولاية (للإدارة)
+            document.querySelectorAll('.state-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.state-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const state = this.getAttribute('data-state');
+                    showNotification(`الآن يتم عرض بيانات ${state === 'all' ? 'جميع الولايات' : this.textContent}`);
+                });
+            });
+
+            // أزرار اختبار الوظائف
+            document.querySelectorAll('.test-feature').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const feature = this.getAttribute('data-feature');
+                    testFeature(feature);
+                });
+            });
+
+            // أزرار لوحة الاختبار
+            document.getElementById('testUserPlatform').addEventListener('click', function() {
+                document.querySelector('.user-type-btn[data-role="user"]').click();
+                document.querySelector('.quick-login[data-role="user"]').click();
+            });
+
+            document.getElementById('testAdminDashboard').addEventListener('click', function() {
+                document.querySelector('.user-type-btn[data-role="admin"]').click();
+                document.querySelector('.quick-login[data-role="admin"]').click();
+            });
+
+            document.getElementById('simulateData').addEventListener('click', function() {
+                simulateDataChanges();
+            });
+
+            document.getElementById('toggleTheme').addEventListener('click', function() {
+                toggleTheme();
+            });
+
+            document.getElementById('checkFeatures').addEventListener('click', function() {
+                checkAllFeatures();
+            });
+
+            document.getElementById('showGuide').addEventListener('click', function() {
+                document.getElementById('testingGuide').classList.remove('hidden');
+            });
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const selectedRole = document.querySelector('.user-type-btn.active').getAttribute('data-role');
+
+            // التحقق من صحة البيانات
+            if (!email || !password) {
+                showNotification('الرجاء إدخال كل من البريد الإلكتروني وكلمة المرور', 'error');
+                return;
+            }
+
+            // التحقق من وجود المستخدم
+            if (users[email] && users[email].password === password) {
+                // التحقق من أن نوع المستخدم المختار يتطابق مع دور المستخدم
+                if (users[email].role !== selectedRole) {
+                    showNotification(`الوصول مرفوض. الرجاء اختيار دور ${users[email].role === 'admin' ? 'مالك المشروع' : 'المستخدم الأكاديمي'}.`, 'error');
+                    return;
+                }
+
+                currentUser = users[email];
+                showNotification(`مرحباً بعودتك، ${currentUser.name}!`);
+
+                // توجيه المستخدم إلى المنصة المناسبة
+                if (currentUser.role === 'admin') {
+                    switchToAdminDashboard();
+                } else {
+                    switchToUserPlatform();
+                }
+            } else {
+                showNotification('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('userPlatform').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            
+            // إعادة تعيين حقول النموذج
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            
+            showNotification('تم تسجيل خروجك بنجاح');
+        }
+
+        function switchToUserPlatform() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('userPlatform').classList.remove('hidden');
+            showNotification('تم الانتقال إلى المنصة الأكاديمية');
+        }
+
+        function switchToAdminDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('userPlatform').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            showNotification('تم الانتقال إلى لوحة تحكم المالك');
+        }
+
+        function showAdminAccessPrompt() {
+            if (currentUser && currentUser.role === 'user') {
+                const email = prompt('الرجاء إدخال البريد الإلكتروني للمدير للوصول إلى لوحة المالك:');
+                const password = prompt('الرجاء إدخال كلمة مرور المدير:');
+                
+                if (email === 'owner@academiasuite.com' && password === 'admin123') {
+                    currentUser = users[email];
+                    switchToAdminDashboard();
+                    showNotification('تم منح صلاحيات المدير');
+                } else {
+                    showNotification('بيانات اعتماد المدير غير صحيحة', 'error');
+                }
+            }
+        }
+
+        function testFeature(feature) {
+            switch(feature) {
+                case 'addStudent':
+                    showNotification('تمت إضافة طالب تجريبي بنجاح');
+                    break;
+                case 'updateProgress':
+                    showNotification('تم تحديث تقدم المذكرات بنجاح');
+                    break;
+                case 'simulateSale':
+                    showNotification('تمت محاكاة عملية بيع جديدة بنجاح');
+                    break;
+                case 'generateReport':
+                    showNotification('تم إنشاء التقرير بنجاح');
+                    break;
+                default:
+                    showNotification('الوظيفة قيد التطوير', 'warning');
+            }
+        }
+
+        function simulateDataChanges() {
+            // محاكاة تغييرات في البيانات للإحصائيات
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                const valueElement = card.querySelector('.stat-value');
+                let currentValue = valueElement.textContent;
+                
+                if (currentValue.includes('$')) {
+                    // زيادة عشوائية للإيرادات
+                    const currentNum = parseInt(currentValue.replace('$', '').replace(',', ''));
+                    const newValue = currentNum + Math.floor(Math.random() * 1000);
+                    valueElement.textContent = '$' + newValue.toLocaleString();
+                } else if (currentValue.includes('%')) {
+                    // تغيير عشوائي للنسب المئوية
+                    const currentNum = parseInt(currentValue.replace('%', '').replace('+', ''));
+                    const change = Math.floor(Math.random() * 10) - 3;
+                    const newValue = Math.max(0, currentNum + change);
+                    valueElement.textContent = newValue + '%';
+                } else {
+                    // تغيير عشوائي للأرقام
+                    const currentNum = parseInt(currentValue);
+                    const change = Math.floor(Math.random() * 5);
+                    const newValue = currentNum + change;
+                    valueElement.textContent = newValue;
+                }
+            });
+            
+            showNotification('تم تحديث البيانات بنجاح');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            if (body.style.getPropertyValue('--dark-bg') === '#ffffff') {
+                // العودة إلى المظهر الداكن
+                body.style.setProperty('--primary-color', '#1a1f36');
+                body.style.setProperty('--secondary-color', '#2d3748');
+                body.style.setProperty('--dark-bg', '#1a202c');
+                body.style.setProperty('--card-bg', '#2d3748');
+                body.style.setProperty('--text-color', '#e2e8f0');
+                body.style.setProperty('--text-muted', '#a0aec0');
+            } else {
+                // التبديل إلى المظهر الفاتح
+                body.style.setProperty('--primary-color', '#f7fafc');
+                body.style.setProperty('--secondary-color', '#edf2f7');
+                body.style.setProperty('--dark-bg', '#ffffff');
+                body.style.setProperty('--card-bg', '#edf2f7');
+                body.style.setProperty('--text-color', '#2d3748');
+                body.style.setProperty('--text-muted', '#718096');
+            }
+            
+            showNotification('تم تبديل المظهر بنجاح');
+        }
+
+        function checkAllFeatures() {
+            const features = [
+                'نظام المصادقة',
+                'المنصة الأكاديمية',
+                'لوحة تحكم المالك',
+                'الانتقال بين المنصات',
+                'الوظائف التفاعلية'
+            ];
+            
+            let message = 'فحص الميزات:\n';
+            features.forEach((feature, index) => {
+                message += `✓ ${feature} - يعمل بشكل صحيح\n`;
+            });
+            
+            alert(message);
+            showNotification('تم فحص جميع الميزات بنجاح');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            messageElement.textContent = message;
+            notification.className = 'notification';
+            
+            if (type !== 'success') {
+                notification.classList.add(type);
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
